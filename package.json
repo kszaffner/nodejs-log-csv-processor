@@ -2,16 +2,32 @@
   "name": "nodejs-log-csv-processor",
   "version": "1.0.0",
   "description": "",
+  "engines": {
+    "node": ">=22.21.0 <23",
+    "npm": ">=10.9.4 <11"
+  },
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch src/streams/file-processor.ts",
+    "build": "tsc",
+    "start": "node dist/streams/file-processor.js",
+    "generate": "tsx src/scripts/generate-csv.ts",
+    "typecheck": "tsc --noEmit",
+    "benchmark:readfile": "tsx src/streams/file-processor-readfile.ts",
+    "demo:backpressure": "tsx src/streams/backpressure-demo.ts",
+    "demo:manual-backpressure": "tsx src/streams/manual-backpressure.ts",
+    "test": "node --import tsx --test src/tests/utils/safe-path.test.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3"
   }
 }
